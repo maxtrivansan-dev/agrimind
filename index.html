@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Hidroponik Melon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f5f4ef;
+        --bg2: #ffffff;
+        --bg3: #eeedea;
+        --text: #1a1a18;
+        --text2: #5f5e5a;
+        --text3: #9c9a92;
+        --border: rgba(0, 0, 0, 0.1);
+        --border2: rgba(0, 0, 0, 0.18);
+        --green: #1d9e75;
+        --green-bg: #e1f5ee;
+        --green-text: #0f6e56;
+        --blue: #378add;
+        --blue-bg: #e6f1fb;
+        --blue-text: #185fa5;
+        --amber: #ba7517;
+        --amber-bg: #faeeda;
+        --amber-text: #854f0b;
+        --red: #e24b4a;
+        --red-bg: #fcebeb;
+        --red-text: #a32d2d;
+        --purple: #7f77dd;
+        --purple-bg: #eeedfe;
+        --purple-text: #534ab7;
+        --coral: #d85a30;
+        --pink: #d4537e;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1c1a;
+          --bg2: #242422;
+          --bg3: #2c2c2a;
+          --text: #e8e6de;
+          --text2: #9c9a92;
+          --text3: #636158;
+          --border: rgba(255, 255, 255, 0.1);
+          --border2: rgba(255, 255, 255, 0.18);
+          --green-bg: #04342c;
+          --green-text: #9fe1cb;
+          --blue-bg: #042c53;
+          --blue-text: #b5d4f4;
+          --amber-bg: #412402;
+          --amber-text: #fac775;
+          --red-bg: #501313;
+          --red-text: #f7c1c1;
+          --purple-bg: #26215c;
+          --purple-text: #cecbf6;
+        }
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 1rem;
+      }
+
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      /* HEADER */
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+        padding: 1rem 1.25rem;
+        background: var(--bg2);
+        border-radius: var(--radius-lg);
+        border: 0.5px solid var(--border);
+      }
+      .logo {
+        width: 42px;
+        height: 42px;
+        background: var(--green-bg);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .header-text h1 {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .header-text p {
+        font-size: 12px;
+        color: var(--text2);
+        margin-top: 1px;
+      }
+      .live-pill {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--green-bg);
+        color: var(--green-text);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 12px;
+        border-radius: 20px;
+      }
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 9px;
+      }
+
+      /* ALERT */
+      .alert-area {
+        margin-bottom: 1rem;
+      }
+      .alert {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border-radius: var(--radius-md);
+        font-size: 12.5px;
+        margin-bottom: 6px;
+      }
+      .alert.warn {
+        background: var(--amber-bg);
+        color: var(--amber-text);
+        border: 0.5px solid rgba(186, 117, 23, 0.3);
+      }
+      .alert.ok {
+        background: var(--green-bg);
+        color: var(--green-text);
+        border: 0.5px solid rgba(29, 158, 117, 0.3);
+      }
+      .alert.err {
+        background: var(--red-bg);
+        color: var(--red-text);
+        border: 0.5px solid rgba(226, 75, 74, 0.3);
+      }
+
+      /* SENSOR GRID */
+      .sensor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 10px;
+        margin-bottom: 1.5rem;
+      }
+      .sensor-card {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      .sensor-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+      }
+      .sensor-card.ph::after {
+        background: #1d9e75;
+      }
+      .sensor-card.tds::after {
+        background: #378add;
+      }
+      .sensor-card.jarak::after {
+        background: #ba7517;
+      }
+      .sensor-card.suhuair::after {
+        background: #d85a30;
+      }
+      .sensor-card.cahaya::after {
+        background: #fcde5a;
+      }
+      .sensor-card.dhtsuhu::after {
+        background: #d4537e;
+      }
+      .sensor-card.dhthum::after {
+        background: #7f77dd;
+      }
+      .sensor-lbl {
+        font-size: 11px;
+        color: var(--text2);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 5px;
+      }
+      .sensor-val {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.1;
+      }
+      .sensor-unit {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .sensor-bar {
+        height: 3px;
+        border-radius: 2px;
+        background: var(--border);
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .sensor-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 0.6s ease;
+      }
+
+      /* MODE */
+      .mode-section {
+        margin-bottom: 1.5rem;
+      }
+      .mode-btns {
+        display: flex;
+        gap: 8px;
+      }
+      .mode-btn {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        border: 0.5px solid var(--border2);
+        background: var(--bg2);
+        color: var(--text2);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: all 0.15s;
+      }
+      .mode-btn:hover {
+        background: var(--bg3);
+      }
+      .mode-btn.active-auto {
+        background: var(--green-bg);
+        border-color: rgba(29, 158, 117, 0.4);
+        color: var(--green-text);
+      }
+      .mode-btn.active-manual {
+        background: var(--blue-bg);
+        border-color: rgba(55, 138, 221, 0.4);
+        color: var(--blue-text);
+      }
+      .mode-info {
+        font-size: 12px;
+        color: var(--text2);
+        margin-top: 8px;
+        padding: 9px 12px;
+        background: var(--bg3);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      /* RELAY */
+      .relay-section {
+        margin-bottom: 1.5rem;
+      }
+      .relay-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 10px;
+      }
+      .relay-card {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        transition: border-color 0.2s;
+      }
+      .relay-card.relay-on {
+        border-color: rgba(29, 158, 117, 0.35);
+      }
+      .relay-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .relay-icon.on {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+      .relay-icon.off {
+        background: var(--bg3);
+        color: var(--text3);
+      }
+      .relay-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .relay-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .relay-desc {
+        font-size: 11px;
+        color: var(--text2);
+        margin-top: 2px;
+      }
+      .relay-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-top: 4px;
+        display: inline-block;
+        transition: all 0.2s;
+      }
+      .relay-badge.on {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+      .relay-badge.off {
+        background: var(--bg3);
+        color: var(--text3);
+      }
+      .relay-toggle {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .relay-toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .relay-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        border-radius: 11px;
+        background: var(--border2);
+        transition: background 0.2s;
+      }
+      .relay-slider::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: white;
+        transition: transform 0.2s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+      .relay-toggle input:checked + .relay-slider {
+        background: var(--green);
+      }
+      .relay-toggle input:checked + .relay-slider::after {
+        transform: translateX(16px);
+      }
+      .relay-toggle.disabled {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      /* ─── DETEKSI AI ─── */
+      .ai-section {
+        margin-bottom: 1.5rem;
+      }
+      .ai-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .ai-tab {
+        flex: 1;
+        padding: 9px 12px;
+        border-radius: var(--radius-md);
+        border: 0.5px solid var(--border2);
+        background: var(--bg2);
+        color: var(--text2);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.15s;
+      }
+      .ai-tab:hover {
+        background: var(--bg3);
+      }
+      .ai-tab.active-fruit {
+        background: var(--amber-bg);
+        border-color: rgba(186, 117, 23, 0.4);
+        color: var(--amber-text);
+      }
+      .ai-tab.active-disease {
+        background: var(--purple-bg);
+        border-color: rgba(127, 119, 221, 0.4);
+        color: var(--purple-text);
+      }
+
+      .ai-panel {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+      }
+      .ai-panel-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .ai-panel-sub {
+        font-size: 12px;
+        color: var(--text2);
+        margin-bottom: 1rem;
+      }
+
+      /* Upload area */
+      .upload-area {
+        border: 1.5px dashed var(--border2);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+      .upload-area:hover {
+        border-color: var(--green);
+        background: var(--green-bg);
+      }
+      .upload-area.dragover {
+        border-color: var(--green);
+        background: var(--green-bg);
+      }
+      .upload-area input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      .upload-icon {
+        font-size: 32px;
+        color: var(--text3);
+        margin-bottom: 6px;
+      }
+      .upload-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text2);
+      }
+      .upload-hint {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 3px;
+      }
+
+      /* Preview */
+      .img-preview-wrap {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        margin-bottom: 1rem;
+        border: 0.5px solid var(--border);
+        display: none;
+      }
+      .img-preview-wrap img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+      .img-preview-wrap .clear-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: rgba(0, 0, 0, 0.55);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .canvas-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      /* Detect button */
+      .detect-btn {
+        width: 100%;
+        padding: 11px;
+        border-radius: var(--radius-md);
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.15s;
+      }
+      .detect-btn.fruit {
+        background: var(--amber);
+        color: white;
+      }
+      .detect-btn.disease {
+        background: var(--purple);
+        color: white;
+      }
+      .detect-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .detect-btn:not(:disabled):hover {
+        opacity: 0.88;
+      }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Hasil */
+      .result-area {
+        margin-top: 1rem;
+      }
+      .result-box {
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        border: 0.5px solid var(--border);
+      }
+      .result-header {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text3);
+        margin-bottom: 10px;
+      }
+      .result-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 0.5px solid var(--border);
+      }
+      .result-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .result-class {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        text-transform: capitalize;
+      }
+      .result-conf {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 20px;
+        flex-shrink: 0;
+      }
+      .conf-high {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+      .conf-mid {
+        background: var(--amber-bg);
+        color: var(--amber-text);
+      }
+      .conf-low {
+        background: var(--red-bg);
+        color: var(--red-text);
+      }
+      .result-bar-wrap {
+        width: 80px;
+      }
+      .result-bar {
+        height: 5px;
+        border-radius: 3px;
+        background: var(--border);
+        overflow: hidden;
+      }
+      .result-bar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.4s ease;
+      }
+      .no-result {
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 13px;
+        color: var(--text3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .summary-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .summary-badge.matang {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+      .summary-badge.belum {
+        background: var(--amber-bg);
+        color: var(--amber-text);
+      }
+      .summary-badge.sakit {
+        background: var(--red-bg);
+        color: var(--red-text);
+      }
+      .summary-badge.sehat {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+      .summary-badge.tidak-diketahui {
+        background: var(--bg3);
+        color: var(--text3);
+      }
+
+      .error-box {
+        background: var(--red-bg);
+        color: var(--red-text);
+        border: 0.5px solid rgba(226, 75, 74, 0.3);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* FOOTER */
+      .footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--text3);
+        padding: 1rem 1.25rem;
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+      }
+      .footer .time-val {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .refresh-badge {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--text3);
+      }
+
+      @media (max-width: 480px) {
+        .sensor-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .relay-grid {
+          grid-template-columns: 1fr;
+        }
+        .ai-tabs {
+          flex-direction: column;
+        }
+        .live-pill span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <div class="header">
+        <div class="logo">🍈</div>
+        <div class="header-text">
+          <h1>Hidroponik Melon</h1>
+          <p>Dashboard Monitor & Kontrol IoT — ESP32</p>
+        </div>
+        <div class="live-pill">
+          <span class="live-dot"></span><span>Live</span>
+        </div>
+      </div>
+
+      <!-- ALERT -->
+      <div class="alert-area" id="alert-area"></div>
+
+      <!-- SENSOR -->
+      <div class="section-label">Data Sensor</div>
+      <div class="sensor-grid">
+        <div class="sensor-card ph">
+          <div class="sensor-lbl"><i class="ti ti-flask"></i> pH Air</div>
+          <div class="sensor-val" id="v-ph">—</div>
+          <div class="sensor-unit">nilai pH (ideal: 5.5–7.0)</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-ph"
+              style="background: #1d9e75"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card tds">
+          <div class="sensor-lbl">
+            <i class="ti ti-droplet"></i> TDS Nutrisi
+          </div>
+          <div class="sensor-val" id="v-tds">—</div>
+          <div class="sensor-unit">ppm (ideal: 800–1200)</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-tds"
+              style="background: #378add"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card jarak">
+          <div class="sensor-lbl"><i class="ti ti-ruler"></i> Level Air</div>
+          <div class="sensor-val" id="v-jarak">—</div>
+          <div class="sensor-unit">cm dari sensor</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-jarak"
+              style="background: #ba7517"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card suhuair">
+          <div class="sensor-lbl">
+            <i class="ti ti-temperature"></i> Suhu Air
+          </div>
+          <div class="sensor-val" id="v-suhu-air">—</div>
+          <div class="sensor-unit">°C (ideal: 18–26°C)</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-suhu-air"
+              style="background: #d85a30"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card cahaya">
+          <div class="sensor-lbl"><i class="ti ti-sun"></i> Cahaya</div>
+          <div class="sensor-val" id="v-cahaya">—</div>
+          <div class="sensor-unit">lux</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-cahaya"
+              style="background: #ba7517"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card dhtsuhu">
+          <div class="sensor-lbl">
+            <i class="ti ti-thermometer"></i> Suhu Udara
+          </div>
+          <div class="sensor-val" id="v-dht-suhu">—</div>
+          <div class="sensor-unit">°C — DHT22</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-dht-suhu"
+              style="background: #d4537e"
+            ></div>
+          </div>
+        </div>
+        <div class="sensor-card dhthum">
+          <div class="sensor-lbl"><i class="ti ti-cloud"></i> Kelembaban</div>
+          <div class="sensor-val" id="v-dht-hum">—</div>
+          <div class="sensor-unit">% RH — DHT22</div>
+          <div class="sensor-bar">
+            <div
+              class="sensor-bar-fill"
+              id="b-dht-hum"
+              style="background: #7f77dd"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE -->
+      <div class="mode-section">
+        <div class="section-label">Mode Kontrol</div>
+        <div class="mode-btns">
+          <button
+            class="mode-btn active-auto"
+            id="btn-auto"
+            onclick="setMode('auto')"
+          >
+            <i class="ti ti-robot"></i> Otomatis
+          </button>
+          <button class="mode-btn" id="btn-manual" onclick="setMode('manual')">
+            <i class="ti ti-hand-finger"></i> Manual
+          </button>
+        </div>
+        <div class="mode-info" id="mode-info">
+          <i class="ti ti-info-circle"></i>
+          <span id="mode-info-text"
+            >Mode <b>Otomatis</b>: Relay dikendalikan sistem berdasarkan nilai
+            sensor. Tombol relay dinonaktifkan.</span
+          >
+        </div>
+      </div>
+
+      <!-- RELAY -->
+      <div class="relay-section">
+        <div class="section-label">Status Relay</div>
+        <div class="relay-grid">
+          <div class="relay-card" id="card-r1">
+            <div class="relay-icon off" id="icon-r1">
+              <i class="ti ti-windmill"></i>
+            </div>
+            <div class="relay-info">
+              <div class="relay-name">CH1 — Pompa Sirkulasi</div>
+              <div class="relay-desc">Sirkulasi nutrisi & air ke tanaman</div>
+              <span class="relay-badge off" id="badge-r1">OFF</span>
+            </div>
+            <label class="relay-toggle disabled" id="lbl-r1">
+              <input
+                type="checkbox"
+                id="chk-r1"
+                onchange="toggleRelay(0, this.checked)"
+              />
+              <span class="relay-slider"></span>
+            </label>
+          </div>
+          <div class="relay-card" id="card-r2">
+            <div class="relay-icon off" id="icon-r2">
+              <i class="ti ti-droplet-half-2"></i>
+            </div>
+            <div class="relay-info">
+              <div class="relay-name">CH2 — Pompa Nutrisi</div>
+              <div class="relay-desc">Dosing TDS otomatis ke tangki</div>
+              <span class="relay-badge off" id="badge-r2">OFF</span>
+            </div>
+            <label class="relay-toggle disabled" id="lbl-r2">
+              <input
+                type="checkbox"
+                id="chk-r2"
+                onchange="toggleRelay(1, this.checked)"
+              />
+              <span class="relay-slider"></span>
+            </label>
+          </div>
+          <div class="relay-card" id="card-r3">
+            <div class="relay-icon off" id="icon-r3">
+              <i class="ti ti-wind"></i>
+            </div>
+            <div class="relay-info">
+              <div class="relay-name">CH3 — Kipas Ventilasi</div>
+              <div class="relay-desc">Mengontrol suhu udara greenhouse</div>
+              <span class="relay-badge off" id="badge-r3">OFF</span>
+            </div>
+            <label class="relay-toggle disabled" id="lbl-r3">
+              <input
+                type="checkbox"
+                id="chk-r3"
+                onchange="toggleRelay(2, this.checked)"
+              />
+              <span class="relay-slider"></span>
+            </label>
+          </div>
+          <div class="relay-card" id="card-r4">
+            <div class="relay-icon off" id="icon-r4">
+              <i class="ti ti-bulb"></i>
+            </div>
+            <div class="relay-info">
+              <div class="relay-name">CH4 — Lampu Grow</div>
+              <div class="relay-desc">Pencahayaan tambahan tanaman</div>
+              <span class="relay-badge off" id="badge-r4">OFF</span>
+            </div>
+            <label class="relay-toggle disabled" id="lbl-r4">
+              <input
+                type="checkbox"
+                id="chk-r4"
+                onchange="toggleRelay(3, this.checked)"
+              />
+              <span class="relay-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── DETEKSI AI ─── -->
+      <div class="ai-section">
+        <div class="section-label">Deteksi AI — Computer Vision</div>
+        <div class="ai-tabs">
+          <button
+            class="ai-tab active-fruit"
+            id="tab-fruit"
+            onclick="switchTab('fruit')"
+          >
+            <i class="ti ti-search"></i> Kematangan Buah
+          </button>
+          <button
+            class="ai-tab"
+            id="tab-disease"
+            onclick="switchTab('disease')"
+          >
+            <i class="ti ti-leaf"></i> Penyakit Daun
+          </button>
+        </div>
+
+        <!-- Panel Kematangan -->
+        <div class="ai-panel" id="panel-fruit">
+          <div class="ai-panel-title">
+            <i class="ti ti-search" style="color: var(--amber)"></i>
+            Deteksi Kematangan Buah Melon
+          </div>
+          <div class="ai-panel-sub">
+            Upload foto buah melon untuk mendeteksi tingkat kematangannya
+            menggunakan AI
+          </div>
+
+          <div
+            class="upload-area"
+            id="upload-fruit"
+            ondragover="handleDrag(event, 'fruit')"
+            ondragleave="handleDragLeave(event, 'fruit')"
+            ondrop="handleDrop(event, 'fruit')"
+          >
+            <input
+              type="file"
+              accept="image/*"
+              onchange="handleFile(event, 'fruit')"
+            />
+            <div class="upload-icon"><i class="ti ti-photo-up"></i></div>
+            <div class="upload-label">Klik atau seret foto buah melon</div>
+            <div class="upload-hint">JPG, PNG, WEBP — Maks. 10MB</div>
+          </div>
+
+          <div class="img-preview-wrap" id="preview-fruit">
+            <img id="img-fruit" src="" alt="Preview buah" />
+            <canvas id="canvas-fruit" class="canvas-overlay"></canvas>
+            <button class="clear-btn" onclick="clearImage('fruit')">
+              <i class="ti ti-x"></i> Hapus
+            </button>
+          </div>
+
+          <button
+            class="detect-btn fruit"
+            id="btn-fruit"
+            onclick="detect('fruit')"
+            disabled
+          >
+            <div class="spinner" id="spin-fruit"></div>
+            <i class="ti ti-sparkles" id="ico-fruit"></i>
+            Deteksi Kematangan
+          </button>
+
+          <div class="result-area" id="result-fruit"></div>
+        </div>
+
+        <!-- Panel Penyakit -->
+        <div class="ai-panel" id="panel-disease" style="display: none">
+          <div class="ai-panel-title">
+            <i class="ti ti-leaf" style="color: var(--purple)"></i>
+            Deteksi Penyakit Daun Melon
+          </div>
+          <div class="ai-panel-sub">
+            Upload foto daun melon untuk mendeteksi kemungkinan penyakit
+            menggunakan AI
+          </div>
+
+          <div
+            class="upload-area"
+            id="upload-disease"
+            ondragover="handleDrag(event, 'disease')"
+            ondragleave="handleDragLeave(event, 'disease')"
+            ondrop="handleDrop(event, 'disease')"
+          >
+            <input
+              type="file"
+              accept="image/*"
+              onchange="handleFile(event, 'disease')"
+            />
+            <div class="upload-icon"><i class="ti ti-photo-up"></i></div>
+            <div class="upload-label">Klik atau seret foto daun melon</div>
+            <div class="upload-hint">JPG, PNG, WEBP — Maks. 10MB</div>
+          </div>
+
+          <div class="img-preview-wrap" id="preview-disease">
+            <img id="img-disease" src="" alt="Preview daun" />
+            <canvas id="canvas-disease" class="canvas-overlay"></canvas>
+            <button class="clear-btn" onclick="clearImage('disease')">
+              <i class="ti ti-x"></i> Hapus
+            </button>
+          </div>
+
+          <button
+            class="detect-btn disease"
+            id="btn-disease"
+            onclick="detect('disease')"
+            disabled
+          >
+            <div class="spinner" id="spin-disease"></div>
+            <i class="ti ti-sparkles" id="ico-disease"></i>
+            Deteksi Penyakit Daun
+          </button>
+
+          <div class="result-area" id="result-disease"></div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <i class="ti ti-calendar"></i>
+        <span>Tanggal: <span class="time-val" id="v-tanggal">—</span></span>
+        <i class="ti ti-clock" style="margin-left: 10px"></i>
+        <span>Waktu: <span class="time-val" id="v-waktu">—</span></span>
+        <span class="refresh-badge" id="v-refresh">Refresh: 0.0s lalu</span>
+      </div>
+    </div>
+    <!-- /container -->
+
+    <script>
+      // ════════════════════════════════════════════
+      //  KONFIGURASI
+      // ════════════════════════════════════════════
+      const FIREBASE_HOST =
+        "https://melon-90d5c-default-rtdb.asia-southeast1.firebasedatabase.app";
+      const FIREBASE_AUTH = "Tq9h05HXs91mIvIevX8WpjQtFyDl1lvGnaSTjVYR";
+      const ROBOFLOW_KEY = "q4UPgFhZpQTxmloM5WA9";
+      const API_FRUIT = "https://serverless.roboflow.com/melon-az4ls/1";
+      const API_DISEASE = "https://serverless.roboflow.com/cnn-melon/3";
+
+      const TDS_MIN = 800,
+        TDS_MAX = 1200;
+      const KIPAS_ON = 32,
+        KIPAS_OFF = 29;
+      const DUMMY_MODE = false;
+
+      // ════════════════════════════════════════════
+      //  STATE
+      // ════════════════════════════════════════════
+      let mode = "auto";
+      let relays = [false, false, false, false];
+      let lastRefreshTime = Date.now();
+      let dummyTDS = 600,
+        dummyTDSNaik = true;
+      let dummyDosing = false,
+        dummyDosingStart = 0;
+
+      // State per tab AI
+      const aiState = {
+        fruit: {
+          file: null,
+          base64: null,
+          imgEl: null,
+          naturalW: 0,
+          naturalH: 0,
+        },
+        disease: {
+          file: null,
+          base64: null,
+          imgEl: null,
+          naturalW: 0,
+          naturalH: 0,
+        },
+      };
+
+      // ════════════════════════════════════════════
+      //  CLOCK
+      // ════════════════════════════════════════════
+      function updateClock() {
+        const now = new Date(),
+          pad = (n) => String(n).padStart(2, "0");
+        document.getElementById("v-tanggal").textContent =
+          `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+        document.getElementById("v-waktu").textContent =
+          `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        const sec = ((Date.now() - lastRefreshTime) / 1000).toFixed(1);
+        document.getElementById("v-refresh").textContent =
+          `Refresh: ${sec}s lalu`;
+      }
+
+      // ════════════════════════════════════════════
+      //  DUMMY SENSOR
+      // ════════════════════════════════════════════
+      function getDummyData() {
+        if (dummyTDSNaik) {
+          dummyTDS += 8;
+          if (dummyTDS >= TDS_MAX + 80) dummyTDSNaik = false;
+        } else {
+          dummyTDS -= 8;
+          if (dummyTDS <= TDS_MIN - 80) dummyTDSNaik = true;
+        }
+        const t = Date.now() / 1000;
+        return {
+          sensor: {
+            ph: 6.2 + Math.sin(t / 8) * 0.4,
+            tds_ppm: dummyTDS,
+            jarak_cm: 15 + Math.sin(t / 10) * 3,
+            suhu_air_c: 24 + Math.sin(t / 15) * 1.5,
+            cahaya_lux: 800 + Math.sin(t / 6) * 200,
+            dht_suhu_c: 28 + Math.sin(t / 12) * 2.5,
+            dht_humidity: 65 + Math.sin(t / 9) * 5,
+          },
+          relay: {
+            ch1: relays[0],
+            ch2: relays[1],
+            ch3: relays[2],
+            ch4: relays[3],
+          },
+        };
+      }
+
+      function runAutoLogic(s) {
+        if (mode !== "auto") return;
+        relays[0] = true;
+        const now = Date.now();
+        if (!dummyDosing) {
+          if (s.tds_ppm < TDS_MIN && s.tds_ppm > 0) {
+            relays[1] = true;
+            dummyDosing = true;
+            dummyDosingStart = now;
+          }
+        } else {
+          if (now - dummyDosingStart >= 5000 || s.tds_ppm >= TDS_MAX) {
+            relays[1] = false;
+            dummyDosing = false;
+          }
+        }
+        if (s.dht_suhu_c > KIPAS_ON && !relays[2]) relays[2] = true;
+        if (s.dht_suhu_c < KIPAS_OFF && relays[2]) relays[2] = false;
+      }
+
+      // ════════════════════════════════════════════
+      //  RENDER SENSOR
+      // ════════════════════════════════════════════
+      function renderSensor(s) {
+        const set = (id, v, d) =>
+          (document.getElementById(id).textContent = v.toFixed(d));
+        set("v-ph", s.ph, 2);
+        set("v-tds", s.tds_ppm, 0);
+        set("v-jarak", s.jarak_cm, 1);
+        set("v-suhu-air", s.suhu_air_c, 2);
+        set("v-cahaya", s.cahaya_lux, 0);
+        set("v-dht-suhu", s.dht_suhu_c, 2);
+        set("v-dht-hum", s.dht_humidity, 2);
+        const bars = [
+          ["b-ph", (s.ph / 14) * 100],
+          ["b-tds", Math.min((s.tds_ppm / 2000) * 100, 100)],
+          ["b-jarak", Math.min((s.jarak_cm / 50) * 100, 100)],
+          ["b-suhu-air", Math.min(((s.suhu_air_c - 10) / 40) * 100, 100)],
+          ["b-cahaya", Math.min((s.cahaya_lux / 2000) * 100, 100)],
+          ["b-dht-suhu", Math.min(((s.dht_suhu_c - 10) / 40) * 100, 100)],
+          ["b-dht-hum", Math.min(s.dht_humidity, 100)],
+        ];
+        bars.forEach(([id, w]) => {
+          const el = document.getElementById(id);
+          if (el) el.style.width = Math.max(0, w).toFixed(1) + "%";
+        });
+      }
+
+      function renderRelay() {
+        relays.forEach((on, i) => {
+          const n = i + 1;
+          document.getElementById(`icon-r${n}`).className =
+            `relay-icon ${on ? "on" : "off"}`;
+          const badge = document.getElementById(`badge-r${n}`);
+          badge.className = `relay-badge ${on ? "on" : "off"}`;
+          badge.textContent = on ? "ON" : "OFF";
+          document.getElementById(`card-r${n}`).className =
+            `relay-card${on ? " relay-on" : ""}`;
+          document.getElementById(`chk-r${n}`).checked = on;
+          document.getElementById(`lbl-r${n}`).className =
+            `relay-toggle${mode === "auto" ? " disabled" : ""}`;
+        });
+      }
+
+      function renderAlerts(s) {
+        const alerts = [];
+        if (s.tds_ppm < TDS_MIN)
+          alerts.push({
+            type: "warn",
+            msg: `TDS ${s.tds_ppm.toFixed(0)} ppm — di bawah minimum (${TDS_MIN} ppm), dosing nutrisi aktif`,
+          });
+        if (s.tds_ppm > TDS_MAX)
+          alerts.push({
+            type: "warn",
+            msg: `TDS ${s.tds_ppm.toFixed(0)} ppm — di atas maksimum (${TDS_MAX} ppm), hentikan dosing`,
+          });
+        if (s.dht_suhu_c > KIPAS_ON)
+          alerts.push({
+            type: "warn",
+            msg: `Suhu udara ${s.dht_suhu_c.toFixed(1)}°C — kipas ventilasi menyala otomatis`,
+          });
+        if (s.ph < 5.5)
+          alerts.push({
+            type: "err",
+            msg: `pH ${s.ph.toFixed(2)} — terlalu asam, periksa larutan nutrisi`,
+          });
+        if (s.ph > 7.0)
+          alerts.push({
+            type: "err",
+            msg: `pH ${s.ph.toFixed(2)} — terlalu basa, sesuaikan pH larutan`,
+          });
+        if (!alerts.length)
+          alerts.push({
+            type: "ok",
+            msg: "Semua parameter dalam kondisi normal",
+          });
+        const icons = {
+          warn: "alert-triangle",
+          ok: "circle-check",
+          err: "alert-circle",
+        };
+        document.getElementById("alert-area").innerHTML = alerts
+          .map(
+            (a) =>
+              `<div class="alert ${a.type}"><i class="ti ti-${icons[a.type]}"></i> ${a.msg}</div>`,
+          )
+          .join("");
+      }
+
+      // ════════════════════════════════════════════
+      //  FIREBASE
+      // ════════════════════════════════════════════
+      async function fetchFirebase() {
+        try {
+          const res = await fetch(
+            `${FIREBASE_HOST}/.json?auth=${FIREBASE_AUTH}`,
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (e) {
+          console.error("[Firebase]", e);
+          return null;
+        }
+      }
+
+      async function pushMode() {
+        if (DUMMY_MODE) return;
+        try {
+          await fetch(
+            `${FIREBASE_HOST}/relay/mode_otomatis.json?auth=${FIREBASE_AUTH}`,
+            { method: "PUT", body: mode === "auto" ? "true" : "false" },
+          );
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function pushRelay(idx, val) {
+        if (DUMMY_MODE) return;
+        const keys = ["ch1", "ch2", "ch3", "ch4"];
+        try {
+          await fetch(
+            `${FIREBASE_HOST}/relay/${keys[idx]}.json?auth=${FIREBASE_AUTH}`,
+            { method: "PUT", body: val ? "true" : "false" },
+          );
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // ════════════════════════════════════════════
+      //  MAIN LOOP
+      // ════════════════════════════════════════════
+      async function mainLoop() {
+        let data;
+        if (DUMMY_MODE) {
+          data = getDummyData();
+        } else {
+          const raw = await fetchFirebase();
+          if (!raw || !raw.sensor) return;
+          data = raw;
+          if (raw.relay?.mode_otomatis !== undefined) {
+            mode = raw.relay.mode_otomatis ? "auto" : "manual";
+            updateModeUI();
+          }
+          if (mode === "manual" && raw.relay) {
+            relays[0] = !!raw.relay.ch1;
+            relays[1] = !!raw.relay.ch2;
+            relays[2] = !!raw.relay.ch3;
+            relays[3] = !!raw.relay.ch4;
+          }
+        }
+        const s = data.sensor;
+        const prevRelays = [...relays]; // ← tambah ini
+        runAutoLogic(s);
+        if (mode === "auto") {
+          // ← tambah blok ini
+          relays.forEach((val, idx) => {
+            if (val !== prevRelays[idx]) {
+              pushRelay(idx, val);
+            }
+          });
+        }
+        renderSensor(s);
+        renderRelay();
+        renderAlerts(s);
+        lastRefreshTime = Date.now();
+      }
+
+      // ════════════════════════════════════════════
+      //  MODE KONTROL
+      // ════════════════════════════════════════════
+      // SESUDAH
+      function setMode(m) {
+        mode = m;
+        if (m === "auto") dummyDosing = false;
+        if (m === "manual") {
+          relays = [false, false, false, false]; // reset semua
+          relays.forEach((val, idx) => pushRelay(idx, val));
+        }
+        updateModeUI();
+        pushMode();
+      }
+      function updateModeUI() {
+        document.getElementById("btn-auto").className =
+          `mode-btn${mode === "auto" ? " active-auto" : ""}`;
+        document.getElementById("btn-manual").className =
+          `mode-btn${mode === "manual" ? " active-manual" : ""}`;
+        document.getElementById("mode-info-text").innerHTML =
+          mode === "auto"
+            ? "Mode <b>Otomatis</b>: Relay dikendalikan sistem berdasarkan nilai sensor. Tombol relay dinonaktifkan."
+            : "Mode <b>Manual</b>: Anda dapat menyalakan/mematikan setiap relay secara langsung.";
+        renderRelay();
+      }
+      function toggleRelay(idx, val) {
+        if (mode === "auto") return;
+        relays[idx] = val;
+        renderRelay();
+        pushRelay(idx, val);
+      }
+
+      // ════════════════════════════════════════════
+      //  TAB AI
+      // ════════════════════════════════════════════
+      function switchTab(tab) {
+        const isFruit = tab === "fruit";
+        document.getElementById("panel-fruit").style.display = isFruit
+          ? ""
+          : "none";
+        document.getElementById("panel-disease").style.display = !isFruit
+          ? ""
+          : "none";
+        document.getElementById("tab-fruit").className =
+          `ai-tab${isFruit ? " active-fruit" : ""}`;
+        document.getElementById("tab-disease").className =
+          `ai-tab${!isFruit ? " active-disease" : ""}`;
+      }
+
+      // ════════════════════════════════════════════
+      //  UPLOAD & FILE HANDLING
+      // ════════════════════════════════════════════
+      function handleDrag(e, tab) {
+        e.preventDefault();
+        document.getElementById(`upload-${tab}`).classList.add("dragover");
+      }
+      function handleDragLeave(e, tab) {
+        document.getElementById(`upload-${tab}`).classList.remove("dragover");
+      }
+      function handleDrop(e, tab) {
+        e.preventDefault();
+        document.getElementById(`upload-${tab}`).classList.remove("dragover");
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith("image/")) loadImage(file, tab);
+      }
+      function handleFile(e, tab) {
+        const file = e.target.files[0];
+        if (file) loadImage(file, tab);
+      }
+
+      function loadImage(file, tab) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataURL = e.target.result;
+          const base64 = dataURL.split(",")[1];
+          aiState[tab].file = file;
+          aiState[tab].base64 = base64;
+
+          const img = document.getElementById(`img-${tab}`);
+          img.src = dataURL;
+          img.onload = () => {
+            aiState[tab].naturalW = img.naturalWidth;
+            aiState[tab].naturalH = img.naturalHeight;
+          };
+          aiState[tab].imgEl = img;
+
+          document.getElementById(`upload-${tab}`).style.display = "none";
+          document.getElementById(`preview-${tab}`).style.display = "block";
+          document.getElementById(`btn-${tab}`).disabled = false;
+          document.getElementById(`result-${tab}`).innerHTML = "";
+          clearCanvas(tab);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearImage(tab) {
+        aiState[tab].file = null;
+        aiState[tab].base64 = null;
+        document.getElementById(`img-${tab}`).src = "";
+        document.getElementById(`upload-${tab}`).style.display = "";
+        document.getElementById(`preview-${tab}`).style.display = "none";
+        document.getElementById(`btn-${tab}`).disabled = true;
+        document.getElementById(`result-${tab}`).innerHTML = "";
+        clearCanvas(tab);
+        // Reset file input
+        const inputs = document.querySelectorAll(
+          `#upload-${tab} input[type=file]`,
+        );
+        inputs.forEach((i) => (i.value = ""));
+      }
+
+      // ════════════════════════════════════════════
+      //  CANVAS BOUNDING BOX
+      // ════════════════════════════════════════════
+      function clearCanvas(tab) {
+        const canvas = document.getElementById(`canvas-${tab}`);
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function drawBoxes(tab, predictions) {
+        const img = document.getElementById(`img-${tab}`);
+        const canvas = document.getElementById(`canvas-${tab}`);
+        const wrap = document.getElementById(`preview-${tab}`);
+
+        const displayW = img.clientWidth;
+        const displayH = img.clientHeight;
+        canvas.width = displayW;
+        canvas.height = displayH;
+
+        const natW = aiState[tab].naturalW || img.naturalWidth;
+        const natH = aiState[tab].naturalH || img.naturalHeight;
+        const scaleX = displayW / natW;
+        const scaleY = displayH / natH;
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, displayW, displayH);
+
+        const colors = [
+          "#1D9E75",
+          "#378ADD",
+          "#D85A30",
+          "#7F77DD",
+          "#BA7517",
+          "#D4537E",
+        ];
+        predictions.forEach((p, idx) => {
+          const color = colors[idx % colors.length];
+          const x = (p.x - p.width / 2) * scaleX;
+          const y = (p.y - p.height / 2) * scaleY;
+          const w = p.width * scaleX;
+          const h = p.height * scaleY;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x, y, w, h);
+          ctx.fillStyle = color + "cc";
+          ctx.fillRect(x, y - 20, Math.min(w, 200), 20);
+          ctx.fillStyle = "white";
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillText(
+            `${p.class} ${(p.confidence * 100).toFixed(0)}%`,
+            x + 5,
+            y - 5,
+          );
+        });
+      }
+
+      // ════════════════════════════════════════════
+      //  DETEKSI ROBOFLOW
+      // ════════════════════════════════════════════
+      async function detect(tab) {
+        const state = aiState[tab];
+        if (!state.base64) return;
+
+        const btn = document.getElementById(`btn-${tab}`);
+        const spin = document.getElementById(`spin-${tab}`);
+        const ico = document.getElementById(`ico-${tab}`);
+        const res = document.getElementById(`result-${tab}`);
+
+        btn.disabled = true;
+        spin.style.display = "block";
+        ico.style.display = "none";
+        res.innerHTML = "";
+
+        const apiUrl = tab === "fruit" ? API_FRUIT : API_DISEASE;
+
+        try {
+          const response = await fetch(`${apiUrl}?api_key=${ROBOFLOW_KEY}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: state.base64,
+          });
+
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+
+          const preds = data.predictions || [];
+
+          if (preds.length > 0) {
+            // Gambar bounding box setelah render
+            setTimeout(() => drawBoxes(tab, preds), 100);
+          } else {
+            clearCanvas(tab);
+          }
+
+          res.innerHTML = renderResult(tab, preds, data);
+        } catch (e) {
+          clearCanvas(tab);
+          res.innerHTML = `
+          <div class="error-box">
+            <i class="ti ti-wifi-off"></i>
+            Gagal menghubungi server Roboflow. Periksa koneksi internet atau API key.<br>
+            <small style="margin-top:4px;display:block;opacity:0.7">${e.message}</small>
+          </div>`;
+        }
+
+        btn.disabled = false;
+        spin.style.display = "none";
+        ico.style.display = "";
+      }
+
+      // ════════════════════════════════════════════
+      //  RENDER HASIL DETEKSI
+      // ════════════════════════════════════════════
+      function confClass(c) {
+        if (c >= 0.75) return "conf-high";
+        if (c >= 0.45) return "conf-mid";
+        return "conf-low";
+      }
+      function barColor(c) {
+        if (c >= 0.75) return "#1D9E75";
+        if (c >= 0.45) return "#BA7517";
+        return "#E24B4A";
+      }
+
+      function renderResult(tab, preds, data) {
+        if (preds.length === 0) {
+          return `<div class="result-area">
+          <div class="no-result">
+            <i class="ti ti-mood-empty" style="font-size:32px;color:var(--text3)"></i>
+            <span>Tidak ada objek terdeteksi. Coba dengan foto yang lebih jelas.</span>
+          </div>
+        </div>`;
+        }
+
+        // Tentukan label ringkasan
+        const top = preds.reduce((a, b) =>
+          a.confidence > b.confidence ? a : b,
+        );
+        let summary = "",
+          summaryClass = "";
+
+        if (tab === "fruit") {
+          const cls = (top.class || "").toLowerCase();
+          if (cls.includes("matang") || cls.includes("ripe")) {
+            summary = "🍈 Buah Matang";
+            summaryClass = "matang";
+          } else if (cls.includes("belum") || cls.includes("unripe")) {
+            summary = "🟡 Belum Matang";
+            summaryClass = "belum";
+          } else {
+            summary = `🍈 ${top.class}`;
+            summaryClass = "tidak-diketahui";
+          }
+        } else {
+          const cls = (top.class || "").toLowerCase();
+          if (cls.includes("sehat") || cls.includes("healthy")) {
+            summary = "✅ Daun Sehat";
+            summaryClass = "sehat";
+          } else {
+            summary = `⚠️ ${top.class}`;
+            summaryClass = "sakit";
+          }
+        }
+
+        const sorted = [...preds].sort((a, b) => b.confidence - a.confidence);
+        const rows = sorted
+          .map(
+            (p) => `
+        <div class="result-item">
+          <div class="result-class">${p.class}</div>
+          <div class="result-bar-wrap">
+            <div class="result-bar">
+              <div class="result-bar-fill"
+                style="width:${(p.confidence * 100).toFixed(1)}%;background:${barColor(p.confidence)}">
+              </div>
+            </div>
+          </div>
+          <div class="result-conf ${confClass(p.confidence)}">
+            ${(p.confidence * 100).toFixed(1)}%
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        const imgInfo = data.image
+          ? `<div style="font-size:11px;color:var(--text3);margin-top:8px">
+            Resolusi: ${data.image.width}×${data.image.height}px &nbsp;|&nbsp;
+            Objek terdeteksi: ${preds.length}
+           </div>`
+          : "";
+
+        return `<div class="result-area">
+        <div class="result-box">
+          <div style="margin-bottom:10px">
+            <span class="summary-badge ${summaryClass}">${summary}</span>
+          </div>
+          <div class="result-header">
+            Semua Deteksi (${preds.length} objek)
+          </div>
+          ${rows}
+          ${imgInfo}
+        </div>
+      </div>`;
+      }
+
+      // ════════════════════════════════════════════
+      //  START
+      // ════════════════════════════════════════════
+      mainLoop();
+      setInterval(mainLoop, 1000);
+      setInterval(updateClock, 500);
+    </script>
+  </body>
+</html>
